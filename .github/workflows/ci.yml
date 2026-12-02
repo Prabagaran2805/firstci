@@ -7,8 +7,10 @@ on:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+
     permissions:
-      contents: write  # Required for releases
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,5 +28,5 @@ jobs:
         with:
           name: firmware-binaries
           path: |
-            firstci/Debug/*.bin
-            firstci/Debug/*.elf
+            spotcrvelongwave/Debug/*.bin
+            spotcrvelongwave/Debug/*.elf
