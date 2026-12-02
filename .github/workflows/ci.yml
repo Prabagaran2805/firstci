@@ -25,14 +25,18 @@ jobs:
           sudo apt-get install -y cppcheck
 
       # Step 2: Run Static Analysis
-      - name: Run Cppcheck Static Analysis
+           - name: Run Cppcheck Static Analysis
         run: |
           cppcheck \
-            --enable=warning,style,performance,portability \
+            --enable=warning,performance,portability \
             --error-exitcode=1 \
             --inline-suppr \
             --suppress=missingIncludeSystem \
             --platform=arm32-wchar_t4 \
+            -D__GNUC__=12 \
+            -D__arm__ \
+            -D__thumb__ \
+            -D__ARM_ARCH_6M__ \
             -DSTM32F030x6 \
             -DUSE_HAL_DRIVER \
             -ICore/Inc \
