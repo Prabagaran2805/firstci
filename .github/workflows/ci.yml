@@ -1,3 +1,4 @@
+
 name: Build and Release STM32 Project
 
 on:
@@ -23,12 +24,17 @@ jobs:
           project-path: '.'
           project-target: 'spotcrvelongwave/Debug'
 
-      - name: Upload Binary Artifact
+      - name: Find generated firmware files
+        run: |
+          echo "Searching for generated firmware files..."
+          find . -type f \( -name "*.elf" -o -name "*.hex" -o -name "*.bin" \)
+
+      - name: Upload Firmware Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: firmware-binaries
           path: |
-            firstci/spotcrvelongwave/Debug/*.elf
-            firstci/spotcrvelongwave/Debug/*.hex
-            firstci/spotcrvelongwave/Debug/*.bin
+            spotcrvelongwave/Debug/*.elf
+            spotcrvelongwave/Debug/*.hex
+            spotcrvelongwave/Debug/*.bin
           if-no-files-found: error
