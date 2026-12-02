@@ -18,17 +18,43 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Step 1: Install Cppcheck
+      - name: Install Cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      # Step 2: Run Static Analysis
+      - name: Run Cppcheck Static Analysis
+        run: |
+          cppcheck \
+            --enable=warning,style,performance,portability \
+            --error-exitcode=1 \
+            --inline-suppr \
+            --suppress=missingIncludeSystem \
+            --platform=arm32-wchar_t4 \
+            -DSTM32F030x6 \
+            -DUSE_HAL_DRIVER \
+            -ICore/Inc \
+            -IDrivers/STM32F0xx_HAL_Driver/Inc \
+            -IDrivers/CMSIS/Device/ST/STM32F0xx/Include \
+            -IDrivers/CMSIS/Include \
+            Core/Src
+
+      # Step 3: Build STM32 Firmware
       - name: Build STM32CubeIDE project
         uses: xanderhendriks/action-build-stm32cubeide@v15.0
         with:
           project-path: '.'
           project-target: 'spotcrvelongwave/Debug'
 
+      # Step 4: Find generated files
       - name: Find generated firmware files
         run: |
           echo "Searching for generated firmware files..."
           find . -type f \( -name "*.elf" -o -name "*.hex" -o -name "*.bin" \)
 
+      # Step 5: Upload firmware artifacts
       - name: Upload Firmware Artifacts
         uses: actions/upload-artifact@v4
         with:
