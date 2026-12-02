@@ -32,6 +32,7 @@ jobs:
             --error-exitcode=1 \
             --inline-suppr \
             --suppress=missingIncludeSystem \
+            --suppress=nullPointer:Drivers/CMSIS/Include/core_cm0.h \
             --platform=arm32-wchar_t4 \
             -D__GNUC__=12 \
             -D__arm__ \
