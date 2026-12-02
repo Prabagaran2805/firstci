@@ -21,13 +21,14 @@ jobs:
         uses: xanderhendriks/action-build-stm32cubeide@v15.0
         with:
           project-path: '.'
-          project-target: 'spotcrvelongwave'
+          project-target: 'spotcrvelongwave/Debug'
 
       - name: Upload Binary Artifact
         uses: actions/upload-artifact@v4
         with:
           name: firmware-binaries
           path: |
-            spotcrvelongwave.bin
-            spotcrvelongwave.elf
+            firstci/spotcrvelongwave/Debug/*.elf
+            firstci/spotcrvelongwave/Debug/*.hex
+            firstci/spotcrvelongwave/Debug/*.bin
           if-no-files-found: error
