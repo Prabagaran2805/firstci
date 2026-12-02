@@ -19,7 +19,7 @@ jobs:
         uses: xanderhendriks/action-build-stm32cubeide@v15.0
         with:
           project-path: '.'
-          project-target: 'firstci/Debug'
+          project-target: 'spotcrvelongwave/Debug'
 
       - name: Upload Binary Artifact
         uses: actions/upload-artifact@v4
