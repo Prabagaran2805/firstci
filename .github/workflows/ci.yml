@@ -34,7 +34,7 @@ jobs:
         with:
           name: firmware-binaries
           path: |
-            spotcrvelongwave/Debug/*.elf
-            spotcrvelongwave/Debug/*.hex
-            spotcrvelongwave/Debug/*.bin
+            Debug/*.elf
+            Debug/*.hex
+            Debug/*.bin
           if-no-files-found: error
